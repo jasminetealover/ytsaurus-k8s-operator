@@ -528,6 +528,11 @@ type TabletNodesSpec struct {
 	Name string `json:"name,omitempty"`
 }
 
+type TabletBalancerSpec struct {
+	// label filter (for daemonset)
+	InstanceSpec `json:",inline"`
+}
+
 type SchedulersSpec struct {
 	// label filter (for daemonset)
 	InstanceSpec `json:",inline"`
@@ -759,6 +764,7 @@ type YtsaurusSpec struct {
 	Schedulers       *SchedulersSpec       `json:"schedulers,omitempty"`
 	ControllerAgents *ControllerAgentsSpec `json:"controllerAgents,omitempty"`
 	TabletNodes      []TabletNodesSpec     `json:"tabletNodes,omitempty"`
+	TabletBalancer   *TabletBalancerSpec   `json:"tabletBalancer,omitempty"`
 
 	StrawberryController *StrawberryControllerSpec `json:"strawberry,omitempty"`
 	QueryTrackers        *QueryTrackerSpec         `json:"queryTrackers,omitempty"`
@@ -815,6 +821,7 @@ const (
 	UpdateStateWaitingForYqlaUpdate                  UpdateState = "WaitingForYqlaUpdate"
 	UpdateStateWaitingForSafeModeDisabled            UpdateState = "WaitingForSafeModeDisabled"
 	UpdateStateWaitingForTimbertruckPrepared         UpdateState = "WaitingForTimbertruckPrepared"
+	UpdateStateWaitingForTabletBalancerPrepare       UpdateState = "WaitingForTabletBalancerPrepare"
 )
 
 type TabletCellBundleInfo struct {

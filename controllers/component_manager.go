@@ -113,6 +113,11 @@ func NewComponentManager(
 	}
 	allComponents = append(allComponents, tnds...)
 
+	if resource.Spec.TabletBalancer != nil {
+		tb := components.NewTabletBalancer(cfgen, ytsaurus, yc, m)
+		allComponents = append(allComponents, tb)
+	}
+
 	var sch components.Component
 	if resource.Spec.Schedulers != nil {
 		sch = components.NewScheduler(cfgen, ytsaurus, m, ends, tnds)
